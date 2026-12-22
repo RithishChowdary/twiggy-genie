@@ -1,3 +1,35 @@
 spring:
   application:
-    name: genie
+    name: twiggy-genie
+
+  datasource:
+    # url: ${DB_URL}
+    
+    url: jdbc:mysql://localhost:3306/twiggy_genie?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 60000
+      initialization-fail-timeout: 60000
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+        name: twiggy-genie
+        version: 1.0.0
+        type: SYNC
+        instructions: "Twiggy Genie food ordering MCP server"
+        streamable-http:
+          mcp-endpoint: /mcp
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+server:
+  port: 8080
