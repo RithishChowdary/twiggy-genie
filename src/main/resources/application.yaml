@@ -36,3 +36,8 @@ server:
 
 jwt:
   secret: ${JWT_SECRET}
+
+order:
+  simulator:
+    enabled: true
+    interval-ms: 60000

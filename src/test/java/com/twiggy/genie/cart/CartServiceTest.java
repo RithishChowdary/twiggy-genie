@@ -55,6 +55,7 @@ class CartServiceTest {
         AppUser user = new AppUser().setEmail("user@example.com");
         cart = new Cart().setId("cart").setUser(user).setRevision(0);
         when(carts.findByUserEmail("user@example.com")).thenReturn(Optional.of(cart));
+        when(carts.findActiveByUserEmail("user@example.com")).thenReturn(Optional.of(cart));
         when(carts.findByUserEmailForUpdate("user@example.com")).thenReturn(Optional.of(cart));
         when(carts.save(any(Cart.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(items.findAllByCart(cart)).thenReturn(new ArrayList<>());

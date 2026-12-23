@@ -16,3 +16,8 @@ jwt:
 
 server:
   port: 0
+
+order:
+  simulator:
+    enabled: false
+    interval-ms: 60000

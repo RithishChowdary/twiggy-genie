@@ -23,7 +23,14 @@ public interface CartRepository extends JpaRepository<Cart, String> {
     @Query("SELECT c FROM Cart c WHERE c.user.email = :email")
     Optional<Cart> findByUserEmail(@Param("email") String email);
 
+    @Query("SELECT c FROM Cart c WHERE c.user.email = :email AND c.status = 'ACTIVE'")
+    Optional<Cart> findActiveByUserEmail(@Param("email") String email);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT c FROM Cart c WHERE c.user.email = :email")
+    @Query("SELECT c FROM Cart c WHERE c.user.email = :email AND c.status = 'ACTIVE'")
     Optional<Cart> findByUserEmailForUpdate(@Param("email") String email);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT c FROM Cart c WHERE c.id = :id")
+    Optional<Cart> findByIdForUpdate(@Param("id") String id);
 }

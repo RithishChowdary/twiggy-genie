@@ -124,13 +124,22 @@ public class CartService {
     }
 
     private Cart loadCart(String email) {
-        return cartRepository.findByUserEmail(email).orElseGet(() -> createCart(email));
+        return cartRepository.findActiveByUserEmail(email).orElseGet(() -> createCart(email));
     }
 
     private Cart createCart(String email) {
         AppUser user = appUserRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found"));
-        Cart cart = new Cart().setId(UUID.randomUUID().toString()).setUser(user).setRevision(0);
+        Cart existing = cartRepository.findByUserEmail(email).orElse(null);
+        if (existing != null) {
+            cartItemRepository.deleteAll(cartItemRepository.findAllByCart(existing));
+            cartItemRepository.flush();
+            existing.setStatus("ACTIVE");
+            existing.setRestaurant(null);
+            existing.setRevision(existing.getRevision() + 1);
+            return cartRepository.save(existing);
+        }
+        Cart cart = new Cart().setId(UUID.randomUUID().toString()).setUser(user).setRevision(0).setStatus("ACTIVE");
         return cartRepository.save(cart);
     }
 

@@ -24,4 +24,6 @@ public interface FoodOrderRepository extends JpaRepository<FoodOrder, Long> {
 
     @Query("SELECT fo FROM FoodOrder fo WHERE fo.status = :status")
     List<FoodOrder> findByStatus(@Param("status") String status);
+
+    List<FoodOrder> findAllByUserEmailOrderByCreatedAtDesc(@Param("email") String email);
 }

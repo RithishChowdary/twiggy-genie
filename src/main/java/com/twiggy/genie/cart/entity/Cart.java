@@ -28,6 +28,9 @@ public class Cart {
     @Column(name = "revision", nullable = false)
     private long revision = 0;
 
+    @Column(name = "status", nullable = false)
+    private String status = "ACTIVE";
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 

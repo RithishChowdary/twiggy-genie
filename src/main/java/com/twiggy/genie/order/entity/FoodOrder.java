@@ -1,5 +1,6 @@
 package com.twiggy.genie.order.entity;
 
+import com.twiggy.genie.restaurant.entity.Restaurant;
 import com.twiggy.genie.user.entity.AppUser;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -26,7 +27,11 @@ public class FoodOrder {
     private AppUser user;
 
     @Column(name = "status", nullable = false)
-    private String status = "PENDING";
+    private String status = "PLACED";
+
+    @ManyToOne
+    @JoinColumn(name = "restaurant_id")
+    private Restaurant restaurant;
 
     @Column(name = "total_amount", precision = 10, scale = 2, nullable = false)
     private BigDecimal totalAmount = BigDecimal.ZERO;

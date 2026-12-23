@@ -29,6 +29,15 @@ public class OrderItem {
     @Column(name = "quantity", nullable = false)
     private int quantity = 1;
 
+    @Column(name = "dish_name")
+    private String dishName;
+
+    @Column(name = "dish_snapshot_id")
+    private String dishSnapshotId;
+
     @Column(name = "unit_price", precision = 10, scale = 2, nullable = false)
     private BigDecimal unitPrice;
+
+    @Column(name = "subtotal", precision = 10, scale = 2)
+    private BigDecimal subtotal;
 }

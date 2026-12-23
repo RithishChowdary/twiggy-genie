@@ -1,5 +1,7 @@
 package com.twiggy.genie.order.entity;
 
+import com.twiggy.genie.user.entity.AppUser;
+import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -21,8 +23,24 @@ public class OrderConfirmation {
     private String confirmationCode;
 
     @ManyToOne
-    @JoinColumn(name = "food_order_id", unique = true, nullable = false)
+    @JoinColumn(name = "food_order_id", unique = true)
     private FoodOrder foodOrder;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private AppUser user;
+
+    @Column(name = "cart_id")
+    private String cartId;
+
+    @Column(name = "cart_revision", nullable = false)
+    private long cartRevision;
+
+    @Column(name = "expires_at")
+    private LocalDateTime expiresAt;
+
+    @Column(name = "consumed", nullable = false)
+    private boolean consumed;
 
     @Column(name = "status", nullable = false)
     private String status;
