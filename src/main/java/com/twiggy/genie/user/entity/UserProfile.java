@@ -42,6 +42,18 @@ public class UserProfile {
     @Column(name = "country")
     private String country;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "diet", nullable = false)
+    private DietPreference diet = DietPreference.VEG;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "user_profile_allergens", joinColumns = @JoinColumn(name = "user_profile_id"))
+    @Column(name = "allergen")
+    private java.util.Set<String> allergens = new java.util.HashSet<>();
+
+    @Column(name = "default_budget", nullable = false)
+    private Integer defaultBudget = 1;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private java.time.LocalDateTime createdAt = java.time.LocalDateTime.now();
 
