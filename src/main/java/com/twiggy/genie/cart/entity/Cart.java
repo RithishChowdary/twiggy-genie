@@ -1,5 +1,6 @@
 package com.twiggy.genie.cart.entity;
 
+import com.twiggy.genie.restaurant.entity.Restaurant;
 import com.twiggy.genie.user.entity.AppUser;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -19,6 +20,13 @@ public class Cart {
     @OneToOne
     @JoinColumn(name = "user_id", unique = true, nullable = false)
     private AppUser user;
+
+    @ManyToOne
+    @JoinColumn(name = "restaurant_id")
+    private Restaurant restaurant;
+
+    @Column(name = "revision", nullable = false)
+    private long revision = 0;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();

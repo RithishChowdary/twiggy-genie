@@ -43,6 +43,12 @@ class AuthIntegrationTest {
     ObjectMapper objectMapper;
 
     @Test
+    void restaurantSearchRequiresAuthentication() throws Exception {
+        mockMvc.perform(get("/api/restaurants"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void evaluationTokenCreatesFreshProfileAndToken() throws Exception {
         long before = appUserRepository.count();
         MvcResult result = mockMvc.perform(post("/api/eval/token")

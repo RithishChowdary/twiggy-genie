@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -17,6 +18,10 @@ public interface CartItemRepository extends JpaRepository<CartItem, Long> {
 
     @Query("SELECT ci FROM CartItem ci WHERE ci.dish.id = :dishId")
     Optional<CartItem> findByDishId(@Param("dishId") String dishId);
+
+    List<CartItem> findAllByCart(Cart cart);
+
+    Optional<CartItem> findByCartAndDishId(Cart cart, String dishId);
 
     @Query("DELETE FROM CartItem ci WHERE ci.cart = :cart")
     int deleteByCart(@Param("cart") Cart cart);
