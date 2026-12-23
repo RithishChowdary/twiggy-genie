@@ -49,6 +49,15 @@ class AuthIntegrationTest {
     }
 
     @Test
+    void mcpRequiresAuthenticationAndRejectsInvalidToken() throws Exception {
+        mockMvc.perform(post("/mcp").contentType("application/json").content("{}"))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(post("/mcp").header("Authorization", "Bearer invalid.token")
+                        .contentType("application/json").content("{}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void evaluationTokenCreatesFreshProfileAndToken() throws Exception {
         long before = appUserRepository.count();
         MvcResult result = mockMvc.perform(post("/api/eval/token")

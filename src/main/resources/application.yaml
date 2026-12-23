@@ -20,6 +20,8 @@ spring:
         version: 1.0.0
         type: SYNC
         instructions: "Twiggy Genie food ordering MCP server"
+        annotation-scanner:
+          enabled: true
         streamable-http:
           mcp-endpoint: /mcp
   jpa:
