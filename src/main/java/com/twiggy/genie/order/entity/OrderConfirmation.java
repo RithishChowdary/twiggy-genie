@@ -23,7 +23,7 @@ public class OrderConfirmation {
     private String confirmationCode;
 
     @ManyToOne
-    @JoinColumn(name = "food_order_id", unique = true)
+    @JoinColumn(name = "food_order_id", unique = true, nullable = true)
     private FoodOrder foodOrder;
 
     @ManyToOne

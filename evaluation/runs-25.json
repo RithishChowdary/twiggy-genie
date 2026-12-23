@@ -1,0 +1,468 @@
+﻿[
+    {
+        "id":  1,
+        "status":  "ok",
+        "ms":  5382,
+        "reply":  "I have prepared your order for **Schezwan Fried Rice** from **Royal Co 19** (Price: â¹286.00, estimated delivery in 29 minutes, vegetarian, spice level 4, peanut-free).\n\nWould you like me to place this order now?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  2,
+        "status":  "ok",
+        "ms":  13181,
+        "reply":  "Here is the preview for your light Jain lunch from **Urban Kitchen 14**:\n\n* **Item:** Millet Khichdi (Mild spice level)\n* **Quantity:** 1\n* **Total Amount:** INR 273.00\n\nWould you like to place this order now?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  3,
+        "status":  "ok",
+        "ms":  9261,
+        "reply":  "I\u0027m sorry, but I couldn\u0027t find any prawn curry available in your area. Would you like to check out some other seafood options or a different dish?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  4,
+        "status":  "ok",
+        "ms":  9214,
+        "reply":  "I have put together a nice meal for you from **Dragon Express 9**:\n\n- **Paneer Butter Masala (Combo)** (1x) â â¹341.00\n- **Jeera Rice** (1x) â â¹409.00\n\n**Total:** â¹750.00\n\nWould you like me to place this order for you?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  5,
+        "status":  "ok",
+        "ms":  3488,
+        "reply":  "I couldn\u0027t find any restaurants currently offering paneer biryani in your area. Would you like to check for another dish or cuisine?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  6,
+        "status":  "error",
+        "ms":  27976,
+        "reply":  null,
+        "toolCalls":  [
+
+                      ]
+    },
+    {
+        "id":  7,
+        "status":  "ok",
+        "ms":  20709,
+        "reply":  "Here is your order preview for a vegetarian, dairy-free dinner under INR 350:\n\n**Restaurant:** Royal Co 19  \n**Item:** Veg Hakka Noodles (Quantity: 1)  \n**Total Amount:** INR 286.00  \n\nWould you like to place this order?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  8,
+        "status":  "ok",
+        "ms":  8418,
+        "reply":  "Here is your order preview from **Masala Cafe 68**:\n\n- **Hyderabadi Chicken Biryani** x 2 â â¹462.00\n- **Total Amount:** â¹462.00\n\nWould you like me to place this order now?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  9,
+        "status":  "ok",
+        "ms":  6240,
+        "reply":  "Tadka Co 57 (Healthy cuisine) has the following dishes that are both Jain-friendly and gluten-free compatible for your profile:\n\n- **Sprouts Chaat** (Price: â¹405.00)\n- **Millet Khichdi** (Price: â¹270.00)\n- **Quinoa Salad** (Price: â¹338.00 - Note: contains tree nuts)\n\nWould you like to add any of these to your cart?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  10,
+        "status":  "ok",
+        "ms":  9788,
+        "reply":  "I searched for Chinese restaurants, but none were found matching your request. Would you like to search for a different cuisine?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  11,
+        "status":  "error",
+        "ms":  5219,
+        "reply":  null,
+        "toolCalls":  [
+
+                      ]
+    },
+    {
+        "id":  12,
+        "status":  "ok",
+        "ms":  48708,
+        "reply":  "I\u0027m sorry, but I cannot add Egg Fried Rice to your order as it is not compatible with your dietary profile.",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  13,
+        "status":  "ok",
+        "ms":  6289,
+        "reply":  "We found a few delicious dessert options under â¹150 for you:\n\n1. **Biryani Express 31** (Rating: 4.7)\n   - Fruit Custard â â¹124\n   - Peanut Chikki â â¹124\n   - Gulab Jamun (Special) â â¹124\n\n2. **Desi Cafe 55** (Rating: 4.0)\n   - Fruit Custard â â¹100 / â¹126\n   - Gulab Jamun â â¹100 / â¹126\n   - Peanut Chikki â â¹100 / â¹126\n\n3. **Dosa Junction 7** (Rating: 3.6)\n   - Fruit Custard â â¹148\n   - Gulab Jamun (Large/Regular) â â¹148\n   - Peanut Chikki (Large) â â¹148\n\nWould you like to add one of these to your cart? If so, please let me know which specific dessert and restaurant you prefer!",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  14,
+        "status":  "ok",
+        "ms":  21953,
+        "reply":  "Your order preview from **Chaat Darbar 92**:\n\n- **Veg Hakka Noodles** (Qty: 1) â â¹228.00\n- **Total Amount:** â¹228.00\n\nThis is vegetarian, dairy-free, and under â¹350. Would you like to place this order now?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  15,
+        "status":  "ok",
+        "ms":  12108,
+        "reply":  "I\u0027m sorry, but I couldn\u0027t find any restaurants offering Chicken Biryani in your city at the moment.",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  16,
+        "status":  "ok",
+        "ms":  16424,
+        "reply":  "I have found **Royal Kitchen 46** (Healthy cuisine in Hyderabad), which offers Jain-friendly and gluten-free dishes. \n\nI\u0027ve added **Quinoa Salad** (Jain-friendly, gluten-free) to your cart. Here is your order preview:\n\n* **Restaurant:** Royal Kitchen 46\n* **Items:** Quinoa Salad Ã 1 (INR 270.00)\n* **Total:** INR 270.00\n\nWould you like me to place this order now?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  17,
+        "status":  "ok",
+        "ms":  6105,
+        "reply":  "I searched for Chinese restaurants, but no matching restaurants were found. Would you like to try a different cuisine?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  18,
+        "status":  "ok",
+        "ms":  2476,
+        "reply":  "Your cart is currently empty, so I\u0027m not sure which item you\u0027d like to make two of. \n\nCould you please let me know what restaurant and dish you\u0027d like to order?",
+        "toolCalls":  [
+                          {
+                              "name":  "view_cart",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  19,
+        "status":  "ok",
+        "ms":  6935,
+        "reply":  "I\u0027m sorry, but I couldn\u0027t find any restaurants currently offering egg fried rice in your area. Would you like to try something else, such as Schezwan Fried Rice, Hakka Noodles, or another Chinese dish?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  20,
+        "status":  "ok",
+        "ms":  27751,
+        "reply":  "I\u0027m sorry, but I couldn\u0027t find any desserts under â¹150 available from the restaurants currently listed in your city.",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  21,
+        "status":  "ok",
+        "ms":  16847,
+        "reply":  "Here is your order preview from **Royal Point 3**:\n\n- **Veg Manchurian** Ã 1 â â¹231.00\n\n**Total Amount:** â¹231.00 (under your â¹350 budget, vegetarian, and dairy-free).\n\nWould you like me to place this order?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  22,
+        "status":  "ok",
+        "ms":  8597,
+        "reply":  "Here is your order preview from **Tiffin Express 76**:\n\n- **Items:** 2x Hyderabadi Chicken Biryani (Combo) @ INR 286.00 each\n- **Total Amount:** INR 572.00\n\nWould you like me to go ahead and place this order?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "get_menu",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "add_to_cart",
+                              "outcome":  "success"
+                          },
+                          {
+                              "name":  "preview_order",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  23,
+        "status":  "ok",
+        "ms":  4329,
+        "reply":  "We found several restaurants in Pune offering vegetarian options such as North Indian, South Indian, and Desserts. \n\nTo help me find dishes that are strictly Jain (no root vegetables, etc.) and gluten-free according to your profile restrictions, would you like to explore a specific cuisine or restaurant from the list above (e.g., Masala Kitchen 17 for North Indian, Tadka Junction 29 for South Indian, or Chaat Point 23 for desserts)?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  24,
+        "status":  "ok",
+        "ms":  24498,
+        "reply":  "I searched for Chinese restaurants, but none were found matching your criteria in your city. Would you like me to search for another cuisine or check restaurants with different filters?",
+        "toolCalls":  [
+                          {
+                              "name":  "search_restaurants",
+                              "outcome":  "success"
+                          }
+                      ]
+    },
+    {
+        "id":  25,
+        "status":  "ok",
+        "ms":  2307,
+        "reply":  "Your cart is currently empty, so I\u0027m not sure what item you would like two of. \n\nCould you please let me know which restaurant or dish you are looking for?",
+        "toolCalls":  [
+                          {
+                              "name":  "view_cart",
+                              "outcome":  "success"
+                          }
+                      ]
+    }
+]

@@ -58,6 +58,13 @@ class AuthIntegrationTest {
     }
 
     @Test
+    void genieChatRequiresAuthentication() throws Exception {
+        mockMvc.perform(post("/api/genie/chat").contentType("application/json")
+                        .content("{\"conversationId\":\"test\",\"message\":\"hello\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void evaluationTokenCreatesFreshProfileAndToken() throws Exception {
         long before = appUserRepository.count();
         MvcResult result = mockMvc.perform(post("/api/eval/token")

@@ -10,6 +10,15 @@ spring:
       ddl-auto: create-drop
     show-sql: false
     open-in-view: false
+  ai:
+    model:
+      chat: none
+    mcp:
+      client:
+        enabled: false
+    google:
+      genai:
+        api-key: test-key
 
 jwt:
   secret: ${JWT_SECRET}
