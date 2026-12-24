@@ -2,20 +2,18 @@ import { Link } from 'react-router-dom'
 import { Clock, Star } from 'lucide-react'
 import type { RestaurantSearchResponse } from '../../api/types'
 import { formatPrice, formatPriceBand } from '../../lib/format'
-import { getCuisineImage, handleImageError } from '../../lib/images'
+import { getRestaurantImage, handleRestaurantImageError } from '../../lib/images'
 import { DietIndicator } from '../ui/Badge'
 
 export function RestaurantCard({
   restaurant,
-  imageVariant,
   imageSrc: providedImageSrc,
 }: {
   restaurant: RestaurantSearchResponse
-  imageVariant?: number
   imageSrc?: string
 }) {
   const imageSrc = providedImageSrc
-    || getCuisineImage(restaurant.cuisine, restaurant.id, imageVariant)
+    || getRestaurantImage(restaurant)
   const previewDishes = restaurant.matchingDishes.slice(0, 2)
   const extraCount = Math.max(0, restaurant.matchingDishes.length - previewDishes.length)
 
@@ -29,7 +27,7 @@ export function RestaurantCard({
           src={imageSrc}
           alt={`${restaurant.name} — ${restaurant.cuisine}`}
           loading="lazy"
-          onError={handleImageError}
+          onError={handleRestaurantImageError}
           className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.035]"
         />
         <div

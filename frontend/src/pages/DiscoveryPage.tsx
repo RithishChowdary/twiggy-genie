@@ -13,7 +13,7 @@ import type { RestaurantSearchResponse } from '../api/types'
 import { useAuth } from '../context/AuthContext'
 import { CITIES, CUISINES } from '../lib/constants'
 import { formatDiet } from '../lib/format'
-import { getCuisineImage } from '../lib/images'
+import { getCuisineCategoryImage, getRestaurantImage } from '../lib/images'
 import { RestaurantCard } from '../components/restaurant/RestaurantCard'
 import { Button } from '../components/ui/Button'
 import { EmptyState, ErrorBanner, RestaurantGridSkeleton } from '../components/ui/Feedback'
@@ -112,21 +112,10 @@ export function DiscoveryPage() {
     return copy
   }, [restaurants, searchText, sortBy])
 
-  let previousDiscoveryImage: string | null = null
-  const discoveryCards = displayedRestaurants.map((restaurant, index) => {
-    let imageSrc = getCuisineImage(restaurant.cuisine, restaurant.id, index)
-    if (imageSrc === previousDiscoveryImage) {
-      for (let variant = 0; variant < 6; variant += 1) {
-        const candidate = getCuisineImage(restaurant.cuisine, restaurant.id, variant)
-        if (candidate !== previousDiscoveryImage) {
-          imageSrc = candidate
-          break
-        }
-      }
-    }
-    previousDiscoveryImage = imageSrc
-    return { restaurant, imageSrc }
-  })
+  const discoveryCards = displayedRestaurants.map((restaurant) => ({
+    restaurant,
+    imageSrc: getRestaurantImage(restaurant),
+  }))
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 space-y-8">
@@ -211,7 +200,7 @@ export function DiscoveryPage() {
                   }`}
                 >
                   <img
-                    src={getCuisineImage(item)}
+                    src={getCuisineCategoryImage(item)}
                     alt={item}
                     className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
                   />

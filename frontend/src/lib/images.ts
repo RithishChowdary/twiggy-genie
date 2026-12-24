@@ -11,7 +11,69 @@ const CUISINE_IMAGE_POOLS: Record<string, readonly string[]> = {
   desserts: ['/images/street-food.jpg', '/images/hero-spread.jpg', '/images/healthy.jpg'],
 }
 
+const RESTAURANT_IMAGE_POOLS: Record<string, readonly string[]> = {
+  'south indian': [
+    '/images/restaurants/dosa-house.jpg',
+    '/images/restaurants/south-indian-kitchen.jpg',
+  ],
+  chinese: ['/images/restaurants/chinese-wok.jpg'],
+  biryani: [
+    '/images/restaurants/biryani-express.jpg',
+    '/images/restaurants/hyderabad-house.jpg',
+  ],
+  'street food': [
+    '/images/restaurants/mumbai-street-food.jpg',
+    '/images/restaurants/chaat-hub.jpg',
+  ],
+  healthy: ['/images/restaurants/green-bowl.jpg'],
+  desserts: ['/images/restaurants/dessert-studio.jpg'],
+  'north indian': [
+    '/images/restaurants/punjabi-dhaba.jpg',
+    '/images/restaurants/tandoori-nights.jpg',
+    '/images/restaurants/spice-garden.jpg',
+    '/images/restaurants/royal-thali.jpg',
+    '/images/restaurants/curry-culture.jpg',
+  ],
+  seafood: ['/images/restaurants/coastal-kitchen.jpg'],
+}
+
+const CUISINE_CATEGORY_IMAGES: Record<string, string> = {
+  desserts: '/images/Desserts.jpg',
+  seafood: '/images/seafood.jpg',
+}
+
+const RESTAURANT_FALLBACK_IMAGE = '/images/restaurants/dosa-house.jpg'
+
 export const HERO_SPREAD_IMAGE = '/images/hero-spread.jpg'
+
+export function getRestaurantImage(
+  restaurant: { id?: string | null; cuisine?: string | null } | null | undefined,
+): string {
+  const key = (restaurant?.cuisine || '').trim().toLowerCase()
+  const pool = RESTAURANT_IMAGE_POOLS[key]
+  if (!pool?.length) return RESTAURANT_FALLBACK_IMAGE
+
+  const seed = (restaurant?.id || '').trim()
+  if (!seed || pool.length === 1) return pool[0]
+
+  let hash = 2166136261
+  for (let index = 0; index < seed.length; index += 1) {
+    hash ^= seed.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+  return pool[(hash >>> 0) % pool.length]
+}
+
+export function getCuisineCategoryImage(cuisine: string | null | undefined): string {
+  const key = (cuisine || '').trim().toLowerCase()
+  return CUISINE_CATEGORY_IMAGES[key] || getCuisineImage(cuisine)
+}
+
+export function handleRestaurantImageError(
+  event: SyntheticEvent<HTMLImageElement>,
+) {
+  handleImageError(event, RESTAURANT_FALLBACK_IMAGE)
+}
 
 export function getCuisineImage(
   cuisine: string | null | undefined,

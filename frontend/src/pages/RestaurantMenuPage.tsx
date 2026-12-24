@@ -14,7 +14,7 @@ import { restaurantApi } from '../api/services'
 import type { RestaurantMenuResponse } from '../api/types'
 import { useCart } from '../context/CartContext'
 import { formatPrice, formatPriceBand } from '../lib/format'
-import { getCuisineImage, handleImageError } from '../lib/images'
+import { getRestaurantImage, handleRestaurantImageError } from '../lib/images'
 import { DishRow } from '../components/restaurant/DishRow'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -124,9 +124,9 @@ export function RestaurantMenuPage() {
       {/* Editorial banner header */}
       <section className="relative h-52 sm:h-64 rounded-2xl overflow-hidden bg-surface-muted card-shadow">
         <img
-          src={getCuisineImage(menu.cuisine, menu.id)}
+          src={getRestaurantImage(menu)}
           alt={`${menu.name} — ${menu.cuisine}`}
-          onError={handleImageError}
+          onError={handleRestaurantImageError}
           className="w-full h-full object-cover"
         />
         <div
