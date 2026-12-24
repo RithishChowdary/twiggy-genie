@@ -59,7 +59,12 @@ export function CartPage() {
       return
     }
     const tick = () => {
-      const target = new Date(preview.expiresAt).getTime()
+      const expiresAt = preview.expiresAt
+      const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(expiresAt)
+
+      const target = new Date(
+        hasTimezone ? expiresAt : `${expiresAt}Z`
+      ).getTime()
       if (Number.isNaN(target)) {
         setSecondsLeft(null)
         return
