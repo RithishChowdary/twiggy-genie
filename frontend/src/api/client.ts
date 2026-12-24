@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'twiggy-token'
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
 
 export class ApiError extends Error {
   status: number
@@ -47,7 +48,7 @@ interface RequestOptions extends RequestInit {
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { auth = true, params, headers: customHeaders, body, ...rest } = options
 
-  let url = path
+  let url = `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`
   if (params) {
     const search = new URLSearchParams()
     Object.entries(params).forEach(([key, value]) => {
@@ -57,7 +58,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     })
     const query = search.toString()
     if (query) {
-      url = `${path}?${query}`
+      url = `${url}?${query}`
     }
   }
 
