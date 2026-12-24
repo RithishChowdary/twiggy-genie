@@ -16,7 +16,12 @@ public class DatasetSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         log.info("Running dataset seeder...");
-        datasetImportService.importDatasets();
-        log.info("Dataset seeding completed.");
+        try {
+            datasetImportService.importDatasets();
+            log.info("Dataset seeding completed.");
+        } catch (RuntimeException e) {
+            log.error("Dataset seeding failed", e);
+            throw e;
+        }
     }
 }

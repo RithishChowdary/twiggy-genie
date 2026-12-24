@@ -29,6 +29,7 @@ public class DatasetImportService {
 
     private static final int TARGET_RESTAURANTS = 120;
     private static final int TARGET_DISHES = 3000;
+    private static final int DATABASE_BATCH_SIZE = 500;
 
     private final ObjectMapper jsonMapper;
     private final RestaurantRepository restaurantRepository;
@@ -74,19 +75,27 @@ public class DatasetImportService {
 
         List<Restaurant> restaurants = new ArrayList<>(seeds.size());
         Map<String, Restaurant> restaurantsById = new LinkedHashMap<>();
+        List<String> restaurantIds = new ArrayList<>(seeds.size());
         for (RestaurantSeedDto seed : seeds) {
             String id = requireText(seed.getId(), "restaurant id");
-            if (restaurantsById.put(id, toEntity(seed, id)) != null) {
+            if (!restaurantIds.contains(id)) {
+                restaurantIds.add(id);
+            } else {
                 throw new IllegalStateException("Duplicate restaurant id: " + id);
             }
         }
-        restaurants.addAll(restaurantsById.values());
-        restaurantRepository.saveAllAndFlush(restaurants);
-
-        Map<String, Restaurant> persisted = new LinkedHashMap<>();
-        for (Restaurant restaurant : restaurantRepository.findAllById(restaurantsById.keySet())) {
-            persisted.put(restaurant.getId(), restaurant);
+        Map<String, Restaurant> existingRestaurants = loadRestaurantsInBatches(restaurantIds);
+        for (RestaurantSeedDto seed : seeds) {
+            String id = requireText(seed.getId(), "restaurant id");
+            Restaurant restaurant = existingRestaurants.getOrDefault(id, new Restaurant());
+            restaurantsById.put(id, updateRestaurant(seed, restaurant, id));
         }
+        restaurants.addAll(restaurantsById.values());
+        saveInChunks("restaurants", restaurants, restaurantRepository::saveAllAndFlush);
+
+        Map<String, Restaurant> persisted = loadRestaurantsInBatches(restaurantsById.keySet()).entrySet().stream()
+                .collect(java.util.stream.Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue,
+                        (left, right) -> left, LinkedHashMap::new));
         if (persisted.size() != TARGET_RESTAURANTS) {
             throw new IllegalStateException("Only " + persisted.size()
                     + " of " + TARGET_RESTAURANTS + " restaurants could be persisted");
@@ -94,8 +103,19 @@ public class DatasetImportService {
         return persisted;
     }
 
-    private Restaurant toEntity(RestaurantSeedDto seed, String id) {
-        Restaurant restaurant = restaurantRepository.findById(id).orElseGet(Restaurant::new);
+    private Map<String, Restaurant> loadRestaurantsInBatches(java.util.Collection<String> ids) {
+        Map<String, Restaurant> existing = new LinkedHashMap<>();
+        List<String> idList = new ArrayList<>(ids);
+        for (int start = 0; start < idList.size(); start += DATABASE_BATCH_SIZE) {
+            int end = Math.min(start + DATABASE_BATCH_SIZE, idList.size());
+            for (Restaurant restaurant : restaurantRepository.findAllById(idList.subList(start, end))) {
+                existing.put(restaurant.getId(), restaurant);
+            }
+        }
+        return existing;
+    }
+
+    private Restaurant updateRestaurant(RestaurantSeedDto seed, Restaurant restaurant, String id) {
         restaurant.setId(id);
         restaurant.setName(requireText(seed.getName(), "restaurant name for " + id));
         restaurant.setCity(requireText(seed.getCity(), "restaurant city for " + id));
@@ -126,6 +146,8 @@ public class DatasetImportService {
         List<Dish> dishes = new ArrayList<>(seeds.size());
         Set<String> dishIds = new HashSet<>();
         int missingReferences = 0;
+        Map<String, Dish> existingDishes = loadDishesInBatches(
+                seeds.stream().map(DishSeedDto::getId).filter(java.util.Objects::nonNull).toList());
         for (DishSeedDto seed : seeds) {
             String id = requireText(seed.getId(), "dish id");
             if (!dishIds.add(id)) {
@@ -140,7 +162,7 @@ public class DatasetImportService {
                         + " references missing restaurant " + restaurantId);
             }
 
-            Dish dish = dishRepository.findById(id).orElseGet(Dish::new);
+            Dish dish = existingDishes.getOrDefault(id, new Dish());
             dish.setId(id);
             dish.setRestaurant(restaurant);
             dish.setName(requireText(seed.getName(), "dish name for " + id));
@@ -160,8 +182,34 @@ public class DatasetImportService {
             dishes.add(dish);
         }
 
-        dishRepository.saveAllAndFlush(dishes);
+        saveInChunks("dishes", dishes, dishRepository::saveAllAndFlush);
         return missingReferences;
+    }
+
+    private Map<String, Dish> loadDishesInBatches(List<String> ids) {
+        Map<String, Dish> existing = new LinkedHashMap<>();
+        for (int start = 0; start < ids.size(); start += DATABASE_BATCH_SIZE) {
+            int end = Math.min(start + DATABASE_BATCH_SIZE, ids.size());
+            for (Dish dish : dishRepository.findAllById(ids.subList(start, end))) {
+                existing.put(dish.getId(), dish);
+            }
+        }
+        return existing;
+    }
+
+    private <T> void saveInChunks(String type, List<T> records,
+                                  java.util.function.Function<List<T>, List<T>> saver) {
+        for (int start = 0; start < records.size(); start += DATABASE_BATCH_SIZE) {
+            int end = Math.min(start + DATABASE_BATCH_SIZE, records.size());
+            int batchNumber = (start / DATABASE_BATCH_SIZE) + 1;
+            log.info("Saving {} batch {} ({} records)", type, batchNumber, end - start);
+            try {
+                saver.apply(records.subList(start, end));
+            } catch (Exception e) {
+                log.error("Failed saving {} batch {} (records {}-{})", type, batchNumber, start + 1, end, e);
+                throw e;
+            }
+        }
     }
 
     private static String requireText(String value, String field) {
