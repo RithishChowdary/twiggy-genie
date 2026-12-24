@@ -2,7 +2,13 @@ package com.twiggy.genie.user.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import lombok.experimental.Accessors;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Data
 @Accessors(chain = true)
@@ -46,10 +52,46 @@ public class UserProfile {
     @Column(name = "diet", nullable = false)
     private DietPreference diet = DietPreference.VEG;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "user_profile_allergens", joinColumns = @JoinColumn(name = "user_profile_id"))
-    @Column(name = "allergen")
-    private java.util.Set<String> allergens = new java.util.HashSet<>();
+    @OneToMany(
+            mappedBy = "userProfile",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE},
+            orphanRemoval = true,
+            fetch = FetchType.EAGER
+    )
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Set<UserProfileAllergen> allergenEntries = new HashSet<>();
+
+    public Set<String> getAllergens() {
+        if (allergenEntries == null) {
+            return Set.of();
+        }
+        return allergenEntries.stream()
+                .map(UserProfileAllergen::getAllergen)
+                .collect(Collectors.toCollection(HashSet::new));
+    }
+
+    public UserProfile setAllergens(Set<String> allergens) {
+        if (allergenEntries == null) {
+            allergenEntries = new HashSet<>();
+        }
+        allergenEntries.clear();
+        if (allergens != null) {
+            for (String allergen : allergens) {
+                if (allergen == null) {
+                    continue;
+                }
+                String normalized = allergen.trim();
+                if (normalized.isEmpty()) {
+                    continue;
+                }
+                allergenEntries.add(new UserProfileAllergen()
+                        .setUserProfile(this)
+                        .setAllergen(normalized));
+            }
+        }
+        return this;
+    }
 
     @Column(name = "default_budget", nullable = false)
     private Integer defaultBudget = 1;
