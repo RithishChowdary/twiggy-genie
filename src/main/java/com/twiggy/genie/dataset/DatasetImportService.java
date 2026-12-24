@@ -37,27 +37,48 @@ public class DatasetImportService {
 
     @Transactional
     public void importDatasets() {
-        log.info("Starting dataset import...");
+        log.info("========== DATASET IMPORT STARTED ==========");
 
-        Map<String, Restaurant> restaurants = importRestaurants();
-        int missingReferences = importDishes(restaurants);
+        try {
+            log.info("DATASET: Starting restaurant import");
+            Map<String, Restaurant> restaurants = importRestaurants();
 
-        long restaurantsPersisted = restaurantRepository.count();
-        long dishesPersisted = dishRepository.count();
-        if (restaurantsPersisted != TARGET_RESTAURANTS) {
-            throw new IllegalStateException("Expected " + TARGET_RESTAURANTS
-                    + " restaurants, but found " + restaurantsPersisted);
+            log.info("DATASET: Restaurant import finished. Count: {}",
+                    restaurants.size());
+
+            long restaurantCount = restaurantRepository.count();
+            log.info("DATASET: Restaurant database count: {}", restaurantCount);
+
+            log.info("DATASET: Starting dish import");
+            int missingReferences = importDishes(restaurants);
+
+            log.info("DATASET: Dish import finished");
+
+            long restaurantsPersisted = restaurantRepository.count();
+            long dishesPersisted = dishRepository.count();
+
+            log.info("DATASET: Final restaurant count: {}", restaurantsPersisted);
+            log.info("DATASET: Final dish count: {}", dishesPersisted);
+
+            if (restaurantsPersisted != TARGET_RESTAURANTS) {
+                throw new IllegalStateException(
+                        "Expected " + TARGET_RESTAURANTS
+                                + " restaurants, but found " + restaurantsPersisted);
+            }
+
+            if (dishesPersisted != TARGET_DISHES) {
+                throw new IllegalStateException(
+                        "Expected " + TARGET_DISHES
+                                + " dishes, but found " + dishesPersisted);
+            }
+
+            log.info("DATASET: Missing references: {}", missingReferences);
+            log.info("========== DATASET IMPORT VALIDATED SUCCESSFULLY ==========");
+
+        } catch (RuntimeException e) {
+            log.error("========== DATASET IMPORT FAILED; TRANSACTION WILL ROLL BACK ==========", e);
+            throw e;
         }
-        if (dishesPersisted != TARGET_DISHES) {
-            throw new IllegalStateException("Expected " + TARGET_DISHES
-                    + " dishes, but found " + dishesPersisted);
-        }
-
-        log.info("Restaurants expected: {}", TARGET_RESTAURANTS);
-        log.info("Restaurants persisted: {}", restaurantsPersisted);
-        log.info("Dishes expected: {}", TARGET_DISHES);
-        log.info("Dishes persisted: {}", dishesPersisted);
-        log.info("Missing references: {}", missingReferences);
     }
 
     private Map<String, Restaurant> importRestaurants() {
