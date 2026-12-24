@@ -47,8 +47,50 @@ const RESTAURANT_FALLBACK_IMAGE = '/images/restaurants/dosa-house.jpg'
 export const HERO_SPREAD_IMAGE = '/images/hero-spread.jpg'
 
 export function getRestaurantImage(
-  restaurant: { id?: string | null; cuisine?: string | null } | null | undefined,
+  restaurant: { id?: string | null; name?: string | null; cuisine?: string | null } | null | undefined,
 ): string {
+  const name = (restaurant?.name || '').trim().toLowerCase()
+
+  if (/\b(dosa|tiffin|south indian)\b/.test(name)) {
+    return '/images/restaurants/dosa-house.jpg'
+  }
+  if (/\b(sweet|dessert|desi cafe)\b/.test(name)) {
+    return '/images/restaurants/dessert-studio.jpg'
+  }
+  if (/\b(dragon|chinese|wok)\b/.test(name)) {
+    return '/images/restaurants/chinese-wok.jpg'
+  }
+  if (/\bchaat\b/.test(name)) {
+    return '/images/restaurants/chaat-hub.jpg'
+  }
+  if (/\b(coastal|seafood)\b/.test(name)) {
+    return '/images/restaurants/coastal-kitchen.jpg'
+  }
+  if (/\b(biryani|hyderabad)\b/.test(name)) {
+    return '/images/restaurants/biryani-express.jpg'
+  }
+  if (/\broyal\b/.test(name)) {
+    return '/images/restaurants/royal-thali.jpg'
+  }
+  if (/\bspice\b/.test(name)) {
+    return '/images/restaurants/spice-garden.jpg'
+  }
+  if (/\b(grill|tandoori)\b/.test(name)) {
+    return '/images/restaurants/tandoori-nights.jpg'
+  }
+  if (/\bgreen\b/.test(name)) {
+    return '/images/restaurants/green-bowl.jpg'
+  }
+  if (/\bcurry\b/.test(name)) {
+    return '/images/restaurants/curry-culture.jpg'
+  }
+  if (/\b(mumbai|street food)\b/.test(name)) {
+    return '/images/restaurants/mumbai-street-food.jpg'
+  }
+  if (/\bpunjabi\b/.test(name)) {
+    return '/images/restaurants/punjabi-dhaba.jpg'
+  }
+
   const key = (restaurant?.cuisine || '').trim().toLowerCase()
   const pool = RESTAURANT_IMAGE_POOLS[key]
   if (!pool?.length) return RESTAURANT_FALLBACK_IMAGE
