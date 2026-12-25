@@ -1,16 +1,32 @@
-# Twiggy Genie
+# Twiggy Genie — AI-Powered Food Ordering Platform
 
-[![Live Application](https://img.shields.io/badge/Live%20Application-https://twiggy-genie-1-2t5y.onrender.com-important?style=for-the-badge)](https://twiggy-genie-1-2t5y.onrender.com)
-[![Live Swagger UI](https://img.shields.io/badge/Swagger%20UI-https://twiggy-genie-1b29.onrender.com/swagger-ui/index.html-important?style=for-the-badge)](https://twiggy-genie-1b29.onrender.com/swagger-ui/index.html)
-[![GitHub](https://img.shields.io/badge/GitHub-https://github.com/RithishChowdary/twiggy-genie-important?style=for-the-badge)](https://github.com/RithishChowdary/twiggy-genie)
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.1-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring AI](https://img.shields.io/badge/Spring_AI-2.1.1-6DB33F?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-ai)
+[![React](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![MCP](https://img.shields.io/badge/Model_Context_Protocol-MCP-5B5BD6?style=for-the-badge)](https://modelcontextprotocol.io/)
+[![JWT](https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
+
+**Twiggy Genie** is a full-stack AI-powered food ordering platform that combines a modern React and TypeScript frontend with a Spring Boot backend, MySQL database, Google Gemini AI, and the Model Context Protocol (MCP). It enables users to discover restaurants, explore menus, manage shopping carts, and place orders through both a conventional web application and conversational AI.
+
+The platform integrates AI-assisted food discovery with dietary preference and allergen awareness, authenticated MCP tools, transparent order previews, and explicit order confirmation to create a more controlled conversational food-ordering experience.
+
+> [!IMPORTANT]
+> **Order Safety & User Confirmation:** AI-assisted ordering does not bypass the order confirmation workflow. Users must review the order preview and explicitly confirm before an order is placed. Additional acknowledgment is required for orders exceeding INR 2,000.
 
 ---
 
-## Project Introduction
+## 🔗 Project Links
 
-**Twiggy Genie** is an AI-powered food ordering platform that transforms how users discover restaurants, explore menus, and place orders. By combining a modern React frontend with a Spring Boot backend, MySQL database, and AI-powered conversational ordering via the Model Context Protocol (MCP), the platform enables seamless interaction through both a conventional web interface and an AI assistant.
-
-Unlike traditional food ordering apps, Twiggy Genie integrates AI-driven conversational ordering that respects user dietary preferences and allergens, provides transparent order previews with explicit confirmation requirements, and leverages MCP tools for authenticated access to restaurants, menus, carts, and orders. The system ensures that no order is placed without user review, and high-value orders (above INR 2,000) require additional acknowledgment.
+<p align="center">
+  <a href="https://twiggy-genie-1-2t5y.onrender.com"><b>🚀 Live Application</b></a> |
+  <a href="https://twiggy-genie-1b29.onrender.com/swagger-ui/index.html"><b>📄 Swagger API Docs</b></a> |
+  <a href="https://github.com/RithishChowdary/twiggy-genie"><b>💻 GitHub Repository</b></a>
+</p>
 
 ---
 
@@ -671,8 +687,4 @@ Services:
 **Live Application**: https://twiggy-genie-1-2t5y.onrender.com  
 **Live Swagger UI**: https://twiggy-genie-1b29.onrender.com/swagger-ui/index.html  
 
-This project was built as a full-stack demonstration of AI-powered conversational ordering with proper authentication, dietary awareness, and order confirmation safeguards. The architecture combines traditional Spring Boot backend practices with modern AI integration via the Model Context Protocol.
-
----
-
-*Generated from source code inspection on 2026-12-25. This README reflects the actual implementation found in the supplied ZIP archive.*
+This project was built as a full-stack demonstration of AI-powered conversational ordering with proper authentication, dietary awareness, and order confirmation safeguards. The architecture combines traditional Spring Boot backend practices with modern AI integration via the Model Context Protocol
